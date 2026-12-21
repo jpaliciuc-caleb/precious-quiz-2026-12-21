@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>For my precious mimi — quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff5f7; --bg2:#ffe9ef; --card:#fffdfd; --ink:#4a1f2e; --muted:#8a5a6b;
+    --rose:#d94f70; --rose-deep:#b52f52; --rose-soft:#fbd9e2; --gold:#c99a3c;
+    --sage:#5f7d5a; --line:#f0ccd6; --shadow:0 24px 60px rgba(181,47,82,.16);
+    --field:#fff7f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1016; --bg2:#2a1620; --card:#281822; --ink:#f7e3ea; --muted:#c79bab;
+      --rose:#ef7d9b; --rose-deep:#f49ab2; --rose-soft:#472634; --gold:#e0b45c;
+      --sage:#9dbb96; --line:#4a2b3a; --shadow:0 24px 60px rgba(0,0,0,.45);
+      --field:#20131b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100svh; color:var(--ink);
+    font-family:"Nunito Sans",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, var(--bg2), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, var(--bg2), transparent 55%),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  button,input,textarea{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .hearts svg{position:absolute;fill:var(--rose);opacity:.10;animation:float 9s ease-in-out infinite}
+  .hearts svg:nth-child(1){width:54px;left:6%;top:12%}
+  .hearts svg:nth-child(2){width:30px;left:16%;top:68%;animation-delay:-3s}
+  .hearts svg:nth-child(3){width:72px;right:5%;top:20%;animation-delay:-5s}
+  .hearts svg:nth-child(4){width:26px;right:18%;top:78%;animation-delay:-1.5s}
+  .hearts svg:nth-child(5){width:40px;left:44%;top:4%;animation-delay:-7s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+  @media (prefers-reduced-motion:reduce){.hearts svg{animation:none}*{transition:none!important}}
+
+  main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:28px 18px 56px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;
+    box-shadow:var(--shadow);padding:clamp(24px,5vw,44px);
+  }
+  .bigheart{display:block;margin:2px auto 6px;width:74px;height:74px}
+  .bigheart .h{fill:var(--rose)}
+  .bigheart .ring{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:3 7}
+  h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0;text-align:center}
+  h1{font-size:clamp(2.5rem,8vw,3.6rem);font-weight:700}
+  h1 em{color:var(--rose-deep);font-style:italic}
+  h2{font-size:clamp(1.9rem,6vw,2.5rem);font-weight:600;text-align:left}
+  .lede{text-align:center;color:var(--muted);font-size:1.06rem;line-height:1.6;margin:16px auto 0;max-width:34rem}
+  .lede strong{color:var(--ink)}
+  .steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 4px}
+  .step{
+    display:flex;align-items:center;gap:8px;background:var(--rose-soft);color:var(--ink);
+    border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem;
+  }
+  .step b{
+    display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    background:var(--rose);color:#fff;font-size:.85rem;flex:none;
+  }
+  .who{display:grid;gap:14px;margin-top:28px}
+  @media(min-width:600px){.who{grid-template-columns:1fr 1fr}}
+  .who button{
+    min-height:118px;border-radius:22px;padding:20px 18px;text-align:left;
+    border:2px solid var(--line);background:var(--field);color:var(--ink);
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .who button:hover{transform:translateY(-2px);border-color:var(--rose)}
+  .who .name{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:700;display:block}
+  .who .what{color:var(--muted);line-height:1.45;display:block;margin-top:6px;font-weight:600}
+  .who .first{border-color:var(--rose);background:var(--rose-soft)}
+  .noscore{
+    text-align:center;margin:26px auto 0;color:var(--muted);font-style:italic;
+    font-family:"Cormorant Garamond",serif;font-size:1.25rem;
+  }
+
+  .progress{margin-bottom:22px}
+  .progress .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+  .progress .count{font-weight:800;color:var(--rose-deep)}
+  .progress .mode{color:var(--muted);font-weight:700;font-size:.92rem;text-align:right}
+  .bar{height:10px;border-radius:99px;background:var(--rose-soft);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .35s ease}
+  .cat{
+    display:inline-block;background:var(--rose-soft);color:var(--rose-deep);
+    font-weight:800;font-size:.85rem;border-radius:999px;padding:5px 12px;margin-bottom:14px;
+  }
+  .hint{color:var(--muted);line-height:1.55;margin:12px 0 0;font-weight:600}
+  .options{display:grid;gap:12px;margin-top:26px}
+  @media(min-width:560px){.options.two{grid-template-columns:1fr 1fr}}
+  .opt{
+    min-height:58px;display:flex;align-items:center;gap:12px;text-align:left;
+    padding:14px 18px;border-radius:18px;border:2px solid var(--line);
+    background:var(--field);color:var(--ink);font-weight:700;font-size:1.05rem;
+    transition:border-color .15s ease,background .15s ease,transform .15s ease;
+  }
+  .opt:hover{border-color:var(--rose);transform:translateY(-1px)}
+  .opt[aria-checked="true"]{border-color:var(--rose);background:var(--rose-soft)}
+  .opt .dot{
+    width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.14);
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  }
+  .opt .tick{margin-left:auto;color:var(--rose-deep);font-weight:900;visibility:hidden}
+  .opt[aria-checked="true"] .tick{visibility:visible}
+  .typewrap{margin-top:26px}
+  .typewrap input,.codebox textarea{
+    width:100%;min-height:60px;border-radius:18px;border:2px solid var(--line);
+    background:var(--field);color:var(--ink);padding:14px 18px;font-size:1.12rem;font-weight:700;
+  }
+  .typewrap input::placeholder{color:var(--muted);font-weight:600}
+  .typewrap input:focus,.codebox textarea:focus{border-color:var(--rose);outline:none;box-shadow:0 0 0 3px var(--rose-soft)}
+  .nav{display:flex;gap:12px;margin-top:30px}
+  .btn{
+    min-height:56px;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1.05rem;
+    border:2px solid transparent;transition:transform .15s ease,opacity .15s ease;
+  }
+  .btn:hover:not(:disabled){transform:translateY(-1px)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.primary{background:var(--rose);color:#fff;flex:1}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+  .btn.wide{width:100%}
+  .error{color:var(--rose-deep);font-weight:800;margin:14px 0 0;display:none}
+  .error.show{display:block}
+
+  .codebox{margin-top:24px}
+  .codebox label{font-weight:800;display:block;margin-bottom:10px}
+  .codebox textarea{min-height:104px;resize:vertical;word-break:break-all;font-size:.98rem;line-height:1.5}
+  .copied{color:var(--sage);font-weight:800;margin:12px 0 0;min-height:1.4em}
+  .answers{margin-top:26px;display:grid;gap:0}
+  .answers .a{padding:13px 2px;border-top:1px solid var(--line)}
+  .answers .q{color:var(--muted);font-weight:700;font-size:.94rem}
+  .answers .v{font-weight:800;font-size:1.08rem;margin-top:2px}
+
+  .reveal{margin-top:26px;display:grid;gap:14px}
+  .pair{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--field)}
+  .pair .q{font-weight:800;font-size:1.02rem;line-height:1.4}
+  .pair .cols{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:560px){.pair .cols{grid-template-columns:1fr 1fr}}
+  .pair .cell{border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+  .pair .cell .who2{font-size:.82rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .pair .cell .val{font-weight:800;font-size:1.12rem;margin-top:3px;overflow-wrap:anywhere}
+  .pair .note{margin-top:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .pair .note.same{color:var(--rose-deep)}
+  .pair .note.diff{color:var(--sage)}
+  .pair .note svg{width:20px;height:20px;flex:none}
+  .final{
+    text-align:center;margin-top:30px;padding:28px 20px;border-radius:24px;
+    background:var(--rose-soft);
+  }
+  .final p{font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,5vw,1.9rem);font-style:italic;line-height:1.35;margin:0}
+  .final .small{font-family:"Nunito Sans",sans-serif;font-style:normal;font-size:1rem;font-weight:700;color:var(--muted);margin-top:12px}
+  .hidden{display:none!important}
+  .center{text-align:center}
+  .mt{margin-top:22px}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>
+</div>
+
+<main>
+  <!-- HOME -->
+  <section class="card" id="screen-home">
+    <svg class="bigheart" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="ring" cx="50" cy="50" r="45"/>
+      <path class="h" d="M50 76C37 64.5 27 56.8 27 46.6 27 39.8 32 35 38 35c4.6 0 8.9 2.5 12 6.4C53.1 37.5 57.4 35 62 35c6 0 11 4.8 11 11.6C73 56.8 63 64.5 50 76z"/>
+    </svg>
+    <h1>For my precious <em>mimi</em></h1>
+    <p class="lede">A little quiz about <strong>her heart</strong> — her favourites, her feelings,
+      and the life we dream of together. <strong>mimi answers first</strong>, then Joshua guesses her answers.</p>
+    <div class="steps" aria-hidden="true">
+      <span class="step"><b>1</b> mimi answers</span>
+      <span class="step"><b>2</b> She sends Joshua a code</span>
+      <span class="step"><b>3</b> Joshua guesses</span>
+    </div>
+    <div class="who">
+      <button type="button" class="first" id="btn-mimi">
+        <span class="name">I am mimi</span>
+        <span class="what">Answer first, my precious. 15 questions about you and us.</span>
+      </button>
+      <button type="button" id="btn-joshua">
+        <span class="name">I am Joshua</span>
+        <span class="what">I have mimi&rsquo;s code. Now I guess her answers.</span>
+      </button>
+    </div>
+    <p class="noscore">No score, no points — only love, and knowing each other better.</p>
+  </section>
+
+  <!-- CODE ENTRY (Joshua) -->
+  <section class="card hidden" id="screen-code">
+    <span class="cat">For Joshua</span>
+    <h2 tabindex="-1" id="code-title">Paste mimi&rsquo;s code</h2>
+    <p class="hint">mimi finished her answers and sent you a code. Paste it here, and then guess
+      what she chose — question by question.</p>
+    <div class="codebox">
+      <label for="code-input">mimi&rsquo;s code</label>
+      <textarea id="code-input" placeholder="MIMI1.…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    </div>
+    <p class="error" id="code-error" role="alert">This code does not look complete. Please copy the whole code mimi sent you and try again.</p>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-home>Back</button>
+      <button type="button" class="btn primary" id="btn-start-guess">Start guessing</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card hidden" id="screen-quiz">
+    <div class="progress">
+      <div class="row">
+        <span class="count" id="q-count">Question 1 of 15</span>
+        <span class="mode" id="q-mode"></span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="q-bar" style="width:7%"></i></div>
+    </div>
+    <span class="cat" id="q-cat"></span>
+    <h2 tabindex="-1" id="q-title"></h2>
+    <p class="hint hidden" id="q-hint"></p>
+    <div class="options" id="q-options" role="radiogroup" aria-labelledby="q-title"></div>
+    <div class="typewrap hidden" id="q-typewrap">
+      <input type="text" id="q-input" autocomplete="off" enterkeyhint="next" />
+    </div>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="btn-back">Back</button>
+      <button type="button" class="btn primary" id="btn-next" disabled>Next</button>
+    </div>
+  </section>
+
+  <!-- MIMI DONE -->
+  <section class="card hidden" id="screen-done">
+    <svg class="bigheart" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="ring" cx="50" cy="50" r="45"/>
+      <path class="h" d="M50 76C37 64.5 27 56.8 27 46.6 27 39.8 32 35 38 35c4.6 0 8.9 2.5 12 6.4C53.1 37.5 57.4 35 62 35c6 0 11 4.8 11 11.6C73 56.8 63 64.5 50 76z"/>
+    </svg>
+    <h2 tabindex="-1" id="done-title" class="center">Thank you, my precious</h2>
+    <p class="lede">Your answers are ready. Copy this code and send it to Joshua.
+      Then he will guess — and learn your heart a little more.</p>
+    <div class="codebox">
+      <label for="code-output">Your code for Joshua</label>
+      <textarea id="code-output" readonly spellcheck="false"></textarea>
+    </div>
+    <p class="copied" id="copied-msg" aria-live="polite"></p>
+    <button type="button" class="btn primary wide" id="btn-copy">Copy the code</button>
+    <div class="answers" id="done-answers"></div>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-home style="flex:1">Back to the start</button>
+    </div>
+  </section>
+
+  <!-- REVEAL (Joshua) -->
+  <section class="card hidden" id="screen-reveal">
+    <span class="cat">Her heart, revealed</span>
+    <h2 tabindex="-1" id="reveal-title">mimi&rsquo;s answers &amp; your guesses</h2>
+    <p class="hint">Side by side, gently. Where you guessed the same, your hearts already meet.
+      Where you guessed different — now you know her better.</p>
+    <div class="reveal" id="reveal-list"></div>
+    <div class="final">
+      <p>&ldquo;No score. Only love — and knowing you better every day, my precious mimi.&rdquo;</p>
+      <p class="small">— Joshua, your future husband</p>
+    </div>
+    <div class="nav">
+      <button type="button" class="btn ghost" data-home style="flex:1">Back to the start</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUESTIONS = [
+    { cat:"Her favourites", type:"choice", two:true,
+      mimi:"What is your favourite season?",
+      joshua:"What is mimi\u2019s favourite season?",
+      options:["Spring","Summer","Autumn","Winter"] },
+    { cat:"Her favourites", type:"text",
+      mimi:"What is your favourite month?",
+      joshua:"What is mimi\u2019s favourite month?",
+      placeholder:"Type the month\u2026", hint:"There are twelve months, so just type it." },
+    { cat:"Her favourites", type:"choice", two:true, colours:true,
+      mimi:"What is your favourite colour?",
+      joshua:"What is mimi\u2019s favourite colour?",
+      options:["Pink","Red","Purple","Blue","Green","Yellow","White","Black"],
+      swatches:["#f49ac1","#d63a4e","#8b5fbf","#4a7fc9","#5da464","#e8c33c","#f4f1ea","#333333"] },
+    { cat:"Her favourites", type:"text",
+      mimi:"What is your favourite flower?",
+      joshua:"What is mimi\u2019s favourite flower?",
+      placeholder:"Type the flower\u2026", hint:"Too many flowers to list \u2014 type hers." },
+    { cat:"Her favourites", type:"text",
+      mimi:"What is your favourite food?",
+      joshua:"What is mimi\u2019s favourite food?",
+      placeholder:"Type the food\u2026" },
+    { cat:"Her favourites", type:"choice", two:true,
+      mimi:"What do you love to drink most?",
+      joshua:"What does mimi love to drink most?",
+      options:["Tea","Coffee","Juice","Milk","Water"] },
+    { cat:"Her favourites", type:"text",
+      mimi:"Which animal do you love most?",
+      joshua:"Which animal does mimi love most?",
+      placeholder:"Type the animal\u2026" },
+    { cat:"Her heart", type:"choice", two:true,
+      mimi:"How do you love to spend your free time?",
+      joshua:"How does mimi love to spend her free time?",
+      options:["Reading","Music","A walk outside","Time with family","Cooking","Drawing or making things"] },
+    { cat:"Her heart", type:"choice", two:true,
+      mimi:"When do you feel best?",
+      joshua:"When does mimi feel best?",
+      options:["Early morning","In the daytime","In the evening","Late at night"] },
+    { cat:"Her heart", type:"choice",
+      mimi:"When you are sad, what helps you most?",
+      joshua:"When mimi is sad, what helps her most?",
+      options:["A warm hug","Kind, gentle words","Quiet time alone","A funny message","Someone who just listens"] },
+    { cat:"Her heart", type:"choice",
+      mimi:"What makes you feel most loved?",
+      joshua:"What makes mimi feel most loved?",
+      options:["Kind words","Time together","A hug","Help without asking","Remembering the small things"] },
+    { cat:"Us, one day", type:"choice",
+      mimi:"What is your perfect day together with Joshua?",
+      joshua:"What is mimi\u2019s perfect day together with you?",
+      options:["A picnic in nature","A walk at sunset","Cooking together","A film at home, cosy and quiet","Visiting a new town together"] },
+    { cat:"Us, one day", type:"text",
+      mimi:"Where do you dream of travelling together?",
+      joshua:"Where does mimi dream of travelling together?",
+      placeholder:"Type the place\u2026" },
+    { cat:"Us, one day", type:"choice", two:true,
+      mimi:"How should our future home feel?",
+      joshua:"How does mimi want your future home to feel?",
+      options:["Warm and quiet","Full of family and laughter","Near nature and animals","Simple and peaceful"] },
+    { cat:"Us, one day", type:"choice",
+      mimi:"What matters most to you in marriage?",
+      joshua:"What matters most to mimi in marriage?",
+      options:["Trust, always","Kindness every day","Time for each other","Growing together","Laughter in the home"] }
+  ];
+
+  var screens = {
+    home: document.getElementById("screen-home"),
+    code: document.getElementById("screen-code"),
+    quiz: document.getElementById("screen-quiz"),
+    done: document.getElementById("screen-done"),
+    reveal: document.getElementById("screen-reveal")
+  };
+
+  var mode = null;            // "mimi" | "joshua"
+  var index = 0;
+  var answers = [];           // current person's answers (string)
+  var mimiAnswers = null;     // decoded from code, for Joshua mode
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){
+      screens[k].classList.toggle("hidden", k !== name);
+    });
+    window.scrollTo({top:0});
+  }
+
+  /* ---------- code encode / decode ---------- */
+  function encodeAnswers(list){
+    var json = JSON.stringify(list);
+    var b64 = btoa(unescape(encodeURIComponent(json)));
+    return "MIMI1." + b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decodeAnswers(code){
+    code = (code || "").trim();
+    var m = code.match(/MIMI1\.([A-Za-z0-9\-_]+)/);
+    if(!m) return null;
+    try{
+      var b64 = m[1].replace(/-/g,"+").replace(/_/g,"/");
+      while(b64.length % 4) b64 += "=";
+      var json = decodeURIComponent(escape(atob(b64)));
+      var list = JSON.parse(json);
+      if(!Array.isArray(list) || list.length !== QUESTIONS.length) return null;
+      for(var i=0;i<list.length;i++){
+        if(typeof list[i] !== "string" || !list[i].trim()) return null;
+      }
+      return list;
+    }catch(e){ return null; }
+  }
+
+  /* ---------- matching (gentle, no score) ---------- */
+  var MONTHS = {jan:"january",feb:"february",mar:"march",apr:"april",jun:"june",
+    jul:"july",aug:"august",sep:"september",sept:"september",oct:"october",nov:"november",dec:"december"};
+  function norm(s){
+    s = (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    s = s.replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+    if(MONTHS[s]) s = MONTHS[s];
+    return s;
+  }
+  function singular(s){
+    return s.split(" ").map(function(w){
+      if(w.length > 3 && /ies$/.test(w)) return w.slice(0,-3) + "y";
+      if(w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0,-1);
+      return w;
+    }).join(" ");
+  }
+  function isSame(a, b){
+    var x = singular(norm(a)), y = singular(norm(b));
+    if(!x || !y) return false;
+    if(x === y) return true;
+    if(x.length >= 4 && y.length >= 4 && (x.indexOf(y) !== -1 || y.indexOf(x) !== -1)) return true;
+    return false;
+  }
+
+  /* ---------- quiz flow ---------- */
+  var el = {
+    count: document.getElementById("q-count"),
+    mode: document.getElementById("q-mode"),
+    bar: document.getElementById("q-bar"),
+    cat: document.getElementById("q-cat"),
+    title: document.getElementById("q-title"),
+    hint: document.getElementById("q-hint"),
+    options: document.getElementById("q-options"),
+    typewrap: document.getElementById("q-typewrap"),
+    input: document.getElementById("q-input"),
+    back: document.getElementById("btn-back"),
+    next: document.getElementById("btn-next")
+  };
+
+  function startQuiz(which){
+    mode = which;
+    index = 0;
+    answers = new Array(QUESTIONS.length).fill("");
+    show("quiz");
+    renderQuestion(true);
+  }
+
+  function renderQuestion(focus){
+    var q = QUESTIONS[index];
+    el.count.textContent = "Question " + (index + 1) + " of " + QUESTIONS.length;
+    el.mode.textContent = mode === "mimi" ? "mimi is answering" : "Joshua is guessing";
+    el.bar.style.width = Math.round(((index + 1) / QUESTIONS.length) * 100) + "%";
+    el.cat.textContent = q.cat;
+    el.title.textContent = mode === "mimi" ? q.mimi : q.joshua;
+    if(q.hint){ el.hint.textContent = q.hint; el.hint.classList.remove("hidden"); }
+    else el.hint.classList.add("hidden");
+    el.back.textContent = index === 0 ? "Start" : "Back";
+    el.next.textContent = index === QUESTIONS.length - 1
+      ? (mode === "mimi" ? "Finish" : "See her answers")
+      : "Next";
+
+    el.options.innerHTML = "";
+    if(q.type === "choice"){
+      el.typewrap.classList.add("hidden");
+      el.options.classList.remove("hidden");
+      el.options.className = "options" + (q.two ? " two" : "");
+      q.options.forEach(function(opt, i){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.setAttribute("role","radio");
+        b.setAttribute("aria-checked", answers[index] === opt ? "true" : "false");
+        if(q.colours){
+          var dot = document.createElement("span");
+          dot.className = "dot";
+          dot.style.background = q.swatches[i];
+          dot.setAttribute("aria-hidden","true");
+          b.appendChild(dot);
+        }
+        var label = document.createElement("span");
+        label.textContent = opt;
+        b.appendChild(label);
+        var tick = document.createElement("span");
+        tick.className = "tick";
+        tick.setAttribute("aria-hidden","true");
+        tick.textContent = "\u2713";
+        b.appendChild(tick);
+        b.addEventListener("click", function(){
+          answers[index] = opt;
+          Array.prototype.forEach.call(el.options.children, function(c){
+            c.setAttribute("aria-checked","false");
+          });
+          b.setAttribute("aria-checked","true");
+          el.next.disabled = false;
+        });
+        el.options.appendChild(b);
+      });
+      el.next.disabled = !answers[index];
+    } else {
+      el.options.classList.add("hidden");
+      el.typewrap.classList.remove("hidden");
+      el.input.value = answers[index] || "";
+      el.input.placeholder = q.placeholder || "Type your answer\u2026";
+      el.input.setAttribute("aria-label", el.title.textContent);
+      el.next.disabled = !el.input.value.trim();
+    }
+    if(focus) el.title.focus({preventScroll:true});
+  }
+
+  el.input.addEventListener("input", function(){
+    answers[index] = el.input.value;
+    el.next.disabled = !el.input.value.trim();
+  });
+  el.input.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && !el.next.disabled){ e.preventDefault(); goNext(); }
+  });
+
+  function goNext(){
+    var q = QUESTIONS[index];
+    if(q.type === "text") answers[index] = el.input.value.trim();
+    if(!answers[index]) return;
+    if(index < QUESTIONS.length - 1){
+      index++;
+      renderQuestion(true);
+    } else if(mode === "mimi"){
+      finishMimi();
+    } else {
+      finishJoshua();
+    }
+  }
+  el.next.addEventListener("click", goNext);
+  el.back.addEventListener("click", function(){
+    if(index === 0){ show("home"); return; }
+    var q = QUESTIONS[index];
+    if(q.type === "text") answers[index] = el.input.value.trim();
+    index--;
+    renderQuestion(true);
+  });
+
+  /* ---------- mimi finished ---------- */
+  function finishMimi(){
+    var code = encodeAnswers(answers);
+    var out = document.getElementById("code-output");
+    out.value = code;
+    document.getElementById("copied-msg").textContent = "";
+    var list = document.getElementById("done-answers");
+    list.innerHTML = "";
+    QUESTIONS.forEach(function(q, i){
+      var row = document.createElement("div");
+      row.className = "a";
+      var qq = document.createElement("div"); qq.className = "q"; qq.textContent = q.mimi;
+      var vv = document.createElement("div"); vv.className = "v"; vv.textContent = answers[i];
+      row.appendChild(qq); row.appendChild(vv);
+      list.appendChild(row);
+    });
+    show("done");
+    document.getElementById("done-title").focus({preventScroll:true});
+  }
+
+  document.getElementById("btn-copy").addEventListener("click", function(){
+    var out = document.getElementById("code-output");
+    var msg = document.getElementById("copied-msg");
+    function done(){ msg.textContent = "Copied. Now send it to Joshua, my precious."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out.value).then(done, function(){
+        out.select(); document.execCommand("copy"); done();
+      });
+    } else {
+      out.select(); document.execCommand("copy"); done();
+    }
+  });
+
+  /* ---------- Joshua finished: gentle reveal, no score ---------- */
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>';
+  var LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16zM6.5 17.5C8 12 12 8 17.5 6.5 16 12 12 16 6.5 17.5z"/></svg>';
+
+  function finishJoshua(){
+    var list = document.getElementById("reveal-list");
+    list.innerHTML = "";
+    QUESTIONS.forEach(function(q, i){
+      var same = isSame(mimiAnswers[i], answers[i]);
+      var pair = document.createElement("div");
+      pair.className = "pair";
+
+      var qq = document.createElement("div");
+      qq.className = "q";
+      qq.textContent = q.joshua;
+      pair.appendChild(qq);
+
+      var cols = document.createElement("div");
+      cols.className = "cols";
+      [["mimi said", mimiAnswers[i]], ["You guessed", answers[i]]].forEach(function(cell){
+        var c = document.createElement("div"); c.className = "cell";
+        var w = document.createElement("div"); w.className = "who2"; w.textContent = cell[0];
+        var v = document.createElement("div"); v.className = "val"; v.textContent = cell[1];
+        c.appendChild(w); c.appendChild(v);
+        cols.appendChild(c);
+      });
+      pair.appendChild(cols);
+
+      var note = document.createElement("div");
+      note.className = "note " + (same ? "same" : "diff");
+      note.innerHTML = same ? HEART : LEAF;
+      var span = document.createElement("span");
+      span.textContent = same
+        ? "The same \u2014 your hearts already meet here."
+        : "Different \u2014 and now you know her better.";
+      note.appendChild(span);
+      pair.appendChild(note);
+
+      list.appendChild(pair);
+    });
+    show("reveal");
+    document.getElementById("reveal-title").focus({preventScroll:true});
+  }
+
+  /* ---------- home / code entry ---------- */
+  document.getElementById("btn-mimi").addEventListener("click", function(){
+    startQuiz("mimi");
+  });
+  document.getElementById("btn-joshua").addEventListener("click", function(){
+    document.getElementById("code-error").classList.remove("show");
+    show("code");
+    document.getElementById("code-title").focus({preventScroll:true});
+  });
+  document.getElementById("btn-start-guess").addEventListener("click", function(){
+    var decoded = decodeAnswers(document.getElementById("code-input").value);
+    if(!decoded){
+      document.getElementById("code-error").classList.add("show");
+      return;
+    }
+    mimiAnswers = decoded;
+    startQuiz("joshua");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function(b){
+    b.addEventListener("click", function(){ show("home"); });
+  });
+})();
+</script>
+</body>
+</html>
