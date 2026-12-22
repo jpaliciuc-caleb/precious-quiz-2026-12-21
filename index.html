@@ -145,6 +145,20 @@
   .answers .q{color:var(--muted);font-weight:700;font-size:.94rem}
   .answers .v{font-weight:800;font-size:1.08rem;margin-top:2px}
 
+  .scorebox{
+    text-align:center;margin:24px 0 4px;padding:26px 18px 22px;border-radius:24px;
+    background:var(--rose-soft);
+  }
+  .scorebox .score{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1;
+    font-size:clamp(3.2rem,13vw,4.6rem);color:var(--rose-deep);
+  }
+  .scorebox .score-label{font-weight:800;font-size:1.12rem;margin-top:8px}
+  .score-hearts{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:16px}
+  .score-hearts svg{width:21px;height:21px}
+  .score-hearts .on{color:var(--rose)}
+  .score-hearts .off{color:var(--muted);opacity:.35}
+  .scorebox .score-note{color:var(--muted);font-weight:700;line-height:1.55;margin:14px auto 0;max-width:30rem}
   .reveal{margin-top:26px;display:grid;gap:14px}
   .pair{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--field)}
   .pair .q{font-weight:800;font-size:1.02rem;line-height:1.4}
@@ -202,7 +216,7 @@
         <span class="what">I have mimi&rsquo;s code. Now I guess her answers.</span>
       </button>
     </div>
-    <p class="noscore">No score, no points — only love, and knowing each other better.</p>
+    <p class="noscore">At the end, Joshua sees how many he guessed — and learns her heart better.</p>
   </section>
 
   <!-- CODE ENTRY (Joshua) -->
@@ -271,9 +285,15 @@
     <h2 tabindex="-1" id="reveal-title">mimi&rsquo;s answers &amp; your guesses</h2>
     <p class="hint">Side by side, gently. Where you guessed the same, your hearts already meet.
       Where you guessed different — now you know her better.</p>
+    <div class="scorebox" aria-live="polite">
+      <div class="score" id="score-value">0 / 15</div>
+      <div class="score-label" id="score-label">You guessed 0 correct</div>
+      <div class="score-hearts" id="score-hearts" aria-hidden="true"></div>
+      <p class="score-note" id="score-note"></p>
+    </div>
     <div class="reveal" id="reveal-list"></div>
     <div class="final">
-      <p>&ldquo;No score. Only love — and knowing you better every day, my precious mimi.&rdquo;</p>
+      <p>&ldquo;Every answer teaches me your heart a little more, my precious mimi.&rdquo;</p>
       <p class="small">— Joshua, your future husband</p>
     </div>
     <div class="nav">
@@ -393,7 +413,7 @@
     }catch(e){ return null; }
   }
 
-  /* ---------- matching (gentle, no score) ---------- */
+  /* ---------- matching ---------- */
   var MONTHS = {jan:"january",feb:"february",mar:"march",apr:"april",jun:"june",
     jul:"july",aug:"august",sep:"september",sept:"september",oct:"october",nov:"november",dec:"december"};
   function norm(s){
@@ -565,15 +585,17 @@
     }
   });
 
-  /* ---------- Joshua finished: gentle reveal, no score ---------- */
+  /* ---------- Joshua finished: score + gentle reveal ---------- */
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7z"/></svg>';
   var LEAF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16zM6.5 17.5C8 12 12 8 17.5 6.5 16 12 12 16 6.5 17.5z"/></svg>';
 
   function finishJoshua(){
     var list = document.getElementById("reveal-list");
     list.innerHTML = "";
+    var correct = 0;
     QUESTIONS.forEach(function(q, i){
       var same = isSame(mimiAnswers[i], answers[i]);
+      if(same) correct++;
       var pair = document.createElement("div");
       pair.className = "pair";
 
@@ -605,6 +627,25 @@
 
       list.appendChild(pair);
     });
+
+    var total = QUESTIONS.length;
+    document.getElementById("score-value").textContent = correct + " / " + total;
+    document.getElementById("score-label").textContent =
+      "You guessed " + correct + " correct out of " + total;
+    var hearts = document.getElementById("score-hearts");
+    hearts.innerHTML = "";
+    for(var h = 0; h < total; h++){
+      var heart = document.createElement("span");
+      heart.className = h < correct ? "on" : "off";
+      heart.innerHTML = HEART;
+      hearts.appendChild(heart);
+    }
+    document.getElementById("score-note").textContent =
+      correct === total ? "Perfect, Joshua — you know her heart so well."
+      : correct >= 10 ? "Beautiful — you know your precious mimi very well."
+      : correct >= 5 ? "Sweet — and now you know her heart even better."
+      : "Every different answer is a new little thing to love about her.";
+
     show("reveal");
     document.getElementById("reveal-title").focus({preventScroll:true});
   }
